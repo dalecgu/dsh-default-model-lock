@@ -30,6 +30,9 @@
 # 从 npm 安装到 web Profile
 dsh plugin --profile web add dsh-default-model-lock
 
+# 从 GitHub 安装本 fork（0.3.0 适配版）
+dsh plugin --profile web add github:dalecgu/dsh-default-model-lock
+
 # 随时启用或禁用（HMR 实时热生效）
 dsh plugin --profile web enable dsh-default-model-lock
 dsh plugin --profile web disable dsh-default-model-lock
@@ -67,7 +70,7 @@ dsh plugin --profile web remove dsh-default-model-lock
 ## 架构
 
 - **Host（`index.js`、`src/host.js`）** —— 通过 Cordis 的 `Symbol.for('cordis.original')` 替换在线 `agentDefaultModel` 服务实例上的 `saveSelection()`，插件卸载时恢复原方法。
-- **Client（`src/client-core.js`、`src/client-entry.js`、生成的 `client.js`）** —— 注册 `settings.section` 和 `settings.section.icon`；页面通过 `ctx.configForms` 读取 `agent-default-model`，通过 `ctx.remote.session.modelCatalog()` 读取模型目录。
+- **Client（`src/client-core.js`、`src/client-entry.js`、生成的 `client.js`）** —— 注册 `settings.section` 和 `settings.section.icon`；页面通过 `ctx.configForms` 读取 `agent-default-model`，通过 `ctx.remote.models.catalog()` 读取模型目录。
 - **不改核心代码** —— 插件是标准 bundle：`dsh.bundle.patch` 插入 `default-model-lock` 行，`dsh.client` 提供浏览器端。
 
 ## 开发

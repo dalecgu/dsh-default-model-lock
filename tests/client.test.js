@@ -48,8 +48,8 @@ test('client plugin registers the settings section and icon', () => {
       whileServed(_namespaces, register) { return register(new Set(_namespaces)) },
     },
     remote: {
-      session: {
-        async modelCatalog() {
+      models: {
+        async catalog() {
           return {
             ok: true,
             value: {
@@ -80,13 +80,13 @@ test('client plugin registers the settings section and icon', () => {
 
   const plugin = createClientPlugin(makeReact())
   assert.equal(plugin.name, 'dsh-default-model-lock')
-  assert.deepEqual(plugin.inject, ['slots', 'locale', 'remote', 'remote.session', 'configForms'])
+  assert.deepEqual(plugin.inject, ['slots', 'locale', 'remote', 'remote.models', 'configForms'])
   plugin.apply(ctx)
 
   assert.ok(registrations.includes('settings.section:default-model-lock'))
   assert.ok(registrations.includes('settings.section.icon:default-model-lock'))
 
-  const tree = Section({ t: key => key, form, loadCatalog: ctx.remote.session.modelCatalog })
+  const tree = Section({ t: key => key, form, loadCatalog: ctx.remote.models.catalog })
   const rendered = JSON.stringify(tree)
   for (const expected of ['title', 'current', 'provider', 'model', 'effort', 'save', 'reset']) {
     assert.ok(rendered.includes(expected), `missing rendered label: ${expected}`)

@@ -30,6 +30,9 @@ Switching to Opus or another expensive model in one chat changes only that chat.
 # Install from npm
 dsh plugin --profile web add dsh-default-model-lock
 
+# Install the 0.3.0-compatible fork from GitHub
+dsh plugin --profile web add github:dalecgu/dsh-default-model-lock
+
 # Enable or disable at any time (hot-reloads with HMR)
 dsh plugin --profile web enable dsh-default-model-lock
 dsh plugin --profile web disable dsh-default-model-lock
@@ -67,7 +70,7 @@ Existing sessions keep their own recorded model. Only sessions created afterward
 ## Architecture
 
 - **Host (`index.js`, `src/host.js`)** — Replaces `saveSelection()` on the live `agentDefaultModel` service instance via Cordis's `Symbol.for('cordis.original')`, and restores the original method when the plugin unloads.
-- **Client (`src/client-core.js`, `src/client-entry.js`, generated `client.js`)** — Registers `settings.section` and `settings.section.icon`; the page reads `agent-default-model` through `ctx.configForms` and the catalog through `ctx.remote.session.modelCatalog()`.
+- **Client (`src/client-core.js`, `src/client-entry.js`, generated `client.js`)** — Registers `settings.section` and `settings.section.icon`; the page reads `agent-default-model` through `ctx.configForms` and the catalog through `ctx.remote.models.catalog()`.
 - **No core edits** — The plugin is a bundle: `dsh.bundle.patch` inserts the `default-model-lock` row and `dsh.client` serves the browser half.
 
 ## Development

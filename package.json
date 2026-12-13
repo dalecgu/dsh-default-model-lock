@@ -28,7 +28,7 @@
   ],
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    "dsh": "^0.3.0-alpha.1"
   },
   "main": "./index.js",
   "exports": {
@@ -65,7 +65,7 @@
       "inject": [
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-api-session-controller"
+        "@deepseek-ai/dsh-api-remotes"
       ]
     }
   }

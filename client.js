@@ -323,13 +323,13 @@ function createClientPlugin(React) {
 
   return {
     name: PLUGIN_ID,
-    inject: ['slots', 'locale', 'remote', 'remote.session', 'configForms'],
+    inject: ['slots', 'locale', 'remote', 'remote.models', 'configForms'],
     apply(ctx) {
       ctx.effect(() => ctx.locale.register(LOCALE_NS, LOCALES), 'default-model-lock: dictionaries')
       const t = ctx.locale.bind(LOCALE_NS)
       const form = ctx.configForms.get(SETTINGS_NAMESPACE)
       const loadCatalog = async () => {
-        const response = await ctx.remote.session.modelCatalog()
+        const response = await ctx.remote.models.catalog()
         if (!response.ok) throw new Error(response.error && response.error.message ? response.error.message : 'model catalog unavailable')
         return response.value
       }
